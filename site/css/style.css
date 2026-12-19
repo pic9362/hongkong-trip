@@ -196,3 +196,12 @@ a.nowline{min-height:44px}
   .photo{height:auto;color:#000}.photo .cap{position:static;background:none;padding:0}.photo h1,.photo h3{color:#000}
   .stop{padding-left:0}.stop>.time{position:static}
 }
+
+/* 대표 메뉴 */
+.dishes{list-style:none;padding:0;margin:.4rem 0}
+.dishes li{padding:.6rem 0;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:0 8px;align-items:center}
+.dishes .loc{font-size:var(--t-m)}
+.dishes .en{color:var(--mut);font-size:var(--t-s)}
+.dishes .price{flex-basis:100%;font-size:var(--t-s)}
+.src-note{color:var(--mut);margin-left:8px}
+.menu{flex-basis:100%}.menu summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:var(--t-s);color:var(--blue)}

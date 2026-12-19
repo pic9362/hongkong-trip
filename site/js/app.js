@@ -79,6 +79,21 @@ function locBtn(local, pron, ko, mean, cls) {
   if (!local || local === ko) return "";
   return '<button type="button" class="loc ' + (cls || "") + '" lang="zh-HK" data-act="loc" data-l="' + esc(local) + '" data-p="' + esc(pron || "") + '" data-k="' + esc(ko) + '" data-m="' + esc(mean || "") + '">' + esc(local) + "</button>" + (pron ? ' <span class="pron">' + esc(pron) + "</span>" : "");
 }
+/* 대표 메뉴: 확인한 가격만 적고, 원화는 가정 환율로 환산 */
+function dishHTML(r) {
+  var d = D.dishes && D.dishes[r.id];
+  if (!d) return "";
+  var mop = /^MOP/.test(r.budget), rate = mop ? 185 : 190, cur = mop ? "MOP " : "HK$";
+  var rows = d.list.map(function (x) {
+    var price = "<span class='muted'>가격 확인 필요</span>";
+    if (x[3]) {
+      var won = x[3].replace(/\d+/g, function (n) { return (Math.round(n * rate / 100) * 100).toLocaleString("ko-KR"); });
+      price = "<b>" + (/^약 /.test(x[3]) ? "약 " + cur + esc(x[3].slice(2)) : cur + esc(x[3])) + "</b> <span class='muted'>(₩" + esc(won.replace("약 ", "")) + ")</span><span class='src-note'>" + esc(x[4]) + "</span>";
+    }
+    return "<li><span>" + esc(x[0]) + "</span> " + locBtn(x[1], "", x[0]) + "<span class='en'>" + esc(x[2]) + "</span><span class='price'>" + price + "</span></li>";
+  }).join("");
+  return "<ul class='dishes'>" + rows + "</ul>" + (d.src ? "<p class='sm'><a href='" + esc(d.src) + "' target='_blank' rel='noopener noreferrer'>메뉴 참고 페이지</a></p>" : "");
+}
 function btn(act, label, attrs, cls) { return '<button type="button" class="btn ' + (cls || "") + '" data-act="' + act + '" ' + (attrs || "") + ">" + label + "</button>"; }
 function ext(href, label, cls) { return '<a class="btn ' + (cls || "") + '" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + label + "</a>"; }
 function copyBtn(text, label) { return btn("copy", label || "이름 복사", 'data-t="' + esc(text) + '"'); }
@@ -295,7 +310,7 @@ function mealCard(e, d) {
   var list = (e.ids || []).map(function (id) { return D.restaurants.filter(function (r) { return r.id === id; })[0]; }).filter(Boolean);
   var h = '<article class="stop meal" id="' + e.id + '"><div class="time">' + esc(e.s) + "~" + esc(tfmt(e.e)) + '</div>' + ico("food") + '<h3>' + esc(e.meal) + ", " + esc(e.title) + ' <span class="badge ext">외부 식사</span></h3>';
   if (e.note) h += '<p class="note">' + esc(e.note) + "</p>";
-  h += "<ul class='cands'>" + list.map(function (r) { return "<li><b>" + esc(r.ko) + "</b> " + locBtn(r.local, r.pron, r.ko) + " <span class='sm muted'>" + esc(r.menu) + ", " + esc(r.area) + "</span>" + "<span class='sm cinfo'>" + esc(r.hours) + ", " + esc(r.budget) + " 추정" + (r.warn ? "<br><b class='warn'>주의: " + esc(r.warn) + "</b>" : "") + "</span>" + ext(gq(r.q), "지도") + "</li>"; }).join("") + "</ul>";
+  h += "<ul class='cands'>" + list.map(function (r) { return "<li><b>" + esc(r.ko) + "</b> " + locBtn(r.local, r.pron, r.ko) + " <span class='sm muted'>" + esc(r.menu) + ", " + esc(r.area) + "</span>" + "<span class='sm cinfo'>" + esc(r.hours) + ", " + esc(r.budget) + " 추정" + (r.warn ? "<br><b class='warn'>주의: " + esc(r.warn) + "</b>" : "") + "</span>" + ext(gq(r.q), "지도") + "<details class='menu'><summary>대표 메뉴 3개</summary>" + dishHTML(r) + "</details></li>"; }).join("") + "</ul>";
   h += '<div class="btnrow"><a class="btn" href="#/food/' + d.n + '">식당 후보 전체 보기</a></div></article>';
   return h;
 }
@@ -407,14 +422,14 @@ var foodState = { menu: "전체", meal: "전체" };
 function foodHTML(fd) {
   var menus = ["전체"].concat(D.restaurants.map(function (r) { return r.menu; }).filter(function (v, i, a) { return a.indexOf(v) === i; }));
   var meals = ["전체", "조식", "점심", "저녁", "간식", "카페"];
-  var h = "<h1>식당 후보</h1><p class='muted'>모두 후보입니다. 예약·영업 여부는 확정되지 않았습니다. 영업시간은 구글 지도(12/19 조회) 기준이며 크리스마스에는 달라질 수 있습니다. 구글 지도에 가격대가 없어 1인 예산은 추정값입니다(HK$1=₩190, MOP1=₩185 가정).</p>";
+  var h = "<h1>식당 후보</h1><p class='muted'>모두 후보입니다. 예약·영업 여부는 확정되지 않았습니다. 영업시간은 구글 지도(12/19 조회) 기준이며 크리스마스에는 달라질 수 있습니다. 구글 지도에 가격대가 없어 1인 예산은 추정값입니다(HK$1=₩190, MOP1=₩185 가정). 메뉴 가격은 12/19 웹 검색에서 찾은 후기·기사·배달앱 값이며 매장 공식 가격표가 아닙니다. 찾지 못한 가격은 비워 두었습니다.</p>";
   h += '<div class="chips"><span class="lab">날짜</span><a class="chip-btn ' + (!fd ? "on" : "") + '" href="#/food">전체</a>' + days.filter(function (d) { return D.restaurants.some(function (r) { return r.days.indexOf(d.n) >= 0; }); }).map(function (d) { return '<a class="chip-btn ' + (fd === d.n ? "on" : "") + '" href="#/food/' + d.n + '">' + d.n + "일차</a>"; }).join("") + "</div>";
   h += '<div class="chips"><span class="lab">식사</span>' + meals.map(function (m) { return '<button type="button" class="chip-btn ' + (foodState.meal === m ? "on" : "") + '" data-act="fmeal" data-v="' + m + '">' + m + "</button>"; }).join("") + "</div>";
   h += '<div class="chips"><span class="lab">메뉴</span>' + menus.map(function (m) { return '<button type="button" class="chip-btn ' + (foodState.menu === m ? "on" : "") + '" data-act="fmenu" data-v="' + esc(m) + '">' + esc(m) + "</button>"; }).join("") + "</div>";
   var list = D.restaurants.filter(function (r) { return (!fd || r.days.indexOf(fd) >= 0) && (foodState.meal === "전체" || r.meal === foodState.meal) && (foodState.menu === "전체" || r.menu === foodState.menu); });
   h += '<p class="sm muted">' + list.length + "곳</p><div class='foodlist'>" + (list.map(function (r) {
     var alt = r.wait ? D.restaurants.filter(function (o) { return o.id !== r.id && o.days[0] === r.days[0] && o.meal === r.meal; }).slice(0, 2).map(function (o) { return o.ko; }).join(", ") : "";
-    return '<article class="card food"><div class="fhead"><span class="badge ext">' + esc(r.meal) + "</span> <span class='sm muted'>" + r.days.map(function (n) { return n + "일차"; }).join(", ") + (r.main ? ", 대표 후보" : "") + "</span></div><h3>" + esc(r.ko) + "</h3><div class='names'>" + (locBtn(r.local, r.pron, r.ko) || '<span class="chip c-check">현지어 표기 확인 필요</span>') + "</div><p><b>" + esc(r.menu) + "</b>, " + esc(r.why) + "</p><dl class='meta'><dt>지역</dt><dd>" + esc(r.area) + "</dd><dt>1인 예산</dt><dd>" + esc(r.budget) + " " + confChip("plan") + "</dd><dt>영업</dt><dd>" + esc(r.hours) + " <span class='sm muted'>(구글 지도 12/19)</span>" + (r.warn ? "<br><b class='warn'>주의: " + esc(r.warn) + "</b>" : "") + (r.closed ? "<br>" + esc(r.closed) : "") + "</dd><dt>주소</dt><dd>" + esc(r.addr) + "</dd><dt>접근</dt><dd>" + esc(r.access) + "</dd>" + (alt ? "<dt>대기 대안</dt><dd>줄이 길면 같은 구역·같은 끼니의 " + esc(alt) + "</dd>" : "") + '</dl><div class="btnrow">' + ext(gq(r.q), "지도") + ext("https://www.google.com/search?q=" + encodeURIComponent((r.local || r.ko) + " official"), "공식 안내 검색") + copyBtn(r.local || r.ko) + "</div></article>";
+    return '<article class="card food"><div class="fhead"><span class="badge ext">' + esc(r.meal) + "</span> <span class='sm muted'>" + r.days.map(function (n) { return n + "일차"; }).join(", ") + (r.main ? ", 대표 후보" : "") + "</span></div><h3>" + esc(r.ko) + "</h3><div class='names'>" + (locBtn(r.local, r.pron, r.ko) || '<span class="chip c-check">현지어 표기 확인 필요</span>') + "</div><p><b>" + esc(r.menu) + "</b>, " + esc(r.why) + "</p><dl class='meta'><dt>지역</dt><dd>" + esc(r.area) + "</dd><dt>1인 예산</dt><dd>" + esc(r.budget) + " " + confChip("plan") + "</dd><dt>영업</dt><dd>" + esc(r.hours) + " <span class='sm muted'>(구글 지도 12/19)</span>" + (r.warn ? "<br><b class='warn'>주의: " + esc(r.warn) + "</b>" : "") + (r.closed ? "<br>" + esc(r.closed) : "") + "</dd><dt>주소</dt><dd>" + esc(r.addr) + "</dd><dt>접근</dt><dd>" + esc(r.access) + "</dd>" + (alt ? "<dt>대기 대안</dt><dd>줄이 길면 같은 구역·같은 끼니의 " + esc(alt) + "</dd>" : "") + '</dl><h4>대표 메뉴</h4>' + dishHTML(r) + '<div class="btnrow">' + ext(gq(r.q), "지도") + ext("https://www.google.com/search?q=" + encodeURIComponent((r.local || r.ko) + " official"), "공식 안내 검색") + copyBtn(r.local || r.ko) + "</div></article>";
   }).join("") || "<p>조건에 맞는 후보가 없습니다.</p>") + "</div>";
   return h;
 }
