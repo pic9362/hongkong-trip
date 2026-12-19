@@ -1,0 +1,11 @@
+{
+  "name": "연말 홍콩·마카오 4박 6일 혼자 여행",
+  "short_name": "홍콩·마카오",
+  "start_url": "./index.html#/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f1e8",
+  "theme_color": "#2563eb",
+  "lang": "ko",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

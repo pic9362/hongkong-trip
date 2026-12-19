@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>연말 홍콩·마카오 4박 6일 혼자 여행</title>
+<meta name="description" content="연말 홍콩·마카오 4박 6일 혼자 여행 개인 가이드">
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">홍콩·마카오 <small>12.24~12.29</small></a>
+  <button type="button" id="xlbtn" class="xl-btn" aria-pressed="false">가 크게</button>
+  <nav id="strip" class="strip" aria-label="날짜 탐색"></nav>
+</header>
+<div id="offline" class="offline" hidden>오프라인입니다. 저장된 일정·회화·숙소는 볼 수 있지만 지도·날씨·길찾기는 인터넷이 필요합니다.</div>
+<main id="app" class="wrap" tabindex="-1"></main>
+<div id="printRoot" class="wrap"></div>
+<nav id="bottomnav" class="bottomnav" aria-label="주요 메뉴"></nav>
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="상세" hidden>
+  <div class="sheet-panel"><button type="button" class="sheet-close" data-close aria-label="닫기">✕ 닫기</button><div id="sheetBody"></div></div>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="js/trip-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
