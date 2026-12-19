@@ -249,7 +249,7 @@ function overviewHTML(print) {
   if (!print) h += '<section class="hero"><h1>' + esc(T.brand) + "</h1><p>" + esc(T.tagline) + ".</p><p class='when'>" + mdOf(T.start) + "(" + wdOf(T.start) + ")부터 " + mdOf(T.end) + "(" + wdOf(T.end) + ")까지</p><ul class='stats'>" + [["clock", "4박 6일", "여행 기간"], ["pin", "2개 지역", "홍콩, 마카오"], ["bed", "4박", "포트리스 힐 숙소"], ["plane", "1명", "인천 출발"]].map(function (s) { return "<li>" + ico(s[0]) + "<b>" + s[1] + "</b><span>" + s[2] + "</span></li>"; }).join("") + "</ul></section>";
   else h += "<h1>" + esc(T.brand) + "</h1><p>" + esc(tripLabel) + ", " + mdOf(T.start) + "~" + mdOf(T.end) + ", " + esc(T.transport) + "</p>";
   if (!print) h += '<div id="nowbox">' + nowHTML() + "</div>";
-  h += '<section class="card"><h2>전체 이동 순서</h2><ol class="flow">' + [{ t: "인천공항" }].concat(days.map(function (d) { return { t: d.area, n: d.n }; })).concat([{ t: "귀가(미정)" }]).map(function (s) { return "<li>" + (s.n ? '<a href="#/day/' + s.n + '">' + s.n + "일차, " + esc(s.t) + "</a>" : esc(s.t)) + "</li>"; }).join("") + "</ol>" +
+  h += '<section class="card"><h2>전체 이동 순서</h2><ol class="flow">' + [{ t: "인천공항" }].concat(days.map(function (d) { return { t: d.area, n: d.n }; })).concat([{ t: "자택 (택시 귀가)" }]).map(function (s) { return "<li>" + (s.n ? '<a href="#/day/' + s.n + '">' + s.n + "일차, " + esc(s.t) + "</a>" : esc(s.t)) + "</li>"; }).join("") + "</ol>" +
     (print ? "" : '<div class="btnrow">' + '<a class="btn primary" href="#/map">여행 지도</a><a class="btn" href="#/check">준비물·예약 체크리스트</a>' + ext(gq(pq(P.hotel)), "숙소 지도") + "</div>") + "</section>";
   var mv = days.map(dayMoveMin), tot = mv.reduce(function (a, b) { return a + b; }, 0);
   h += '<section><h2>날짜별 요약</h2><div class="daygrid">' + days.map(function (d, i) {
@@ -455,7 +455,7 @@ function stayHTML() {
 
 /* ---------- 교통·비상 ---------- */
 function transportHTML() {
-  var h = "<h1>교통·비상</h1><section class='card'><h2 class='h3'>공항 접근</h2><p><b>인천 → 홍콩</b> KE2005 12/24 13:35 → 16:50(홍콩시간)<br><b>홍콩 → 인천</b> KE2008 12/29 00:15 → 04:35(한국시간)</p><p class='note'>12/28 밤 호텔 출발 → 공항 도착 역산 계획은 '출발 준비'에 있습니다.</p></section>";
+  var h = "<h1>교통·비상</h1><section class='card'><h2 class='h3'>공항 접근</h2><p><b>인천 → 홍콩</b> KE2005 12/24 13:35 → 16:50(홍콩시간), 인천 T2 → 홍콩 T1<br><b>홍콩 → 인천</b> KE2008 12/29 00:15 → 04:35(한국시간), 홍콩 T1 → 인천 T2<br><b>귀가</b> 인천 T2 → 자택, 택시</p><p class='note'>12/28 밤 호텔 출발 → 공항 도착 역산 계획은 '출발 준비'에 있습니다.</p></section>";
   h += "<h2>교통편</h2>" + D.transit.map(function (t) { return '<article class="card"><h3>' + esc(t.t) + " " + confChip(t.c) + "</h3><p>" + esc(t.d) + "</p>" + (t.l ? '<div class="btnrow">' + ext(t.l.u, "" + esc(t.t.indexOf("마카오") >= 0 ? "공식" : t.l.t)) + "</div>" : "") + "</article>"; }).join("");
   h += "<h2>비상 연락</h2>" + D.emergency.map(function (t) { return '<article class="card"><h3>' + esc(t.t) + " " + confChip(t.c) + "</h3><p class='big'>" + (t.tel ? '<a class="btn primary" href="' + esc(t.tel) + '">' + esc(t.n) + "</a>" : esc(t.n)) + "</p><p class='sm'>" + esc(t.note) + "</p>" + (t.l ? '<div class="btnrow">' + ext(t.l.u, "" + esc(t.l.t)) + "</div>" : "") + "</article>"; }).join("");
   h += "<p class='muted sm'>렌터카 이동은 없어 경로 선택 기능은 제공하지 않습니다. 확인일 " + T.checked + " (공식 사이트 직접 열람은 하지 못해 번호·시간표는 출발 전 재확인이 필요합니다).</p>";

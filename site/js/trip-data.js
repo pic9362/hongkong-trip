@@ -28,8 +28,8 @@ window.TRIP = {
 window.TRIPDATA = {
 /* ---------- 장소 ---------- */
 places: {
- icn:{ko:"인천국제공항",local:"인천국제공항",pron:"",area:"인천",ll:[37.4602,126.4407],q:"인천국제공항 제1여객터미널",noWx:1,off:{t:"인천공항 공식",u:"https://www.airport.kr/"},tip:"터미널(T1/T2)은 e티켓에서 확인하세요.",tipConf:"check"},
- hkg:{ko:"홍콩국제공항",local:"香港國際機場",pron:"횡꽁 꿕짜이 께이청",mean:"홍콩 국제공항",area:"첵랍콕",ll:[22.3080,113.9185],q:"香港國際機場 Hong Kong International Airport",off:{t:"홍콩공항 공식",u:"https://www.hongkongairport.com/"},access:"공항철도(AEL)로 홍콩역까지 약 24분(첨부 기재)"},
+ icn:{ko:"인천국제공항",local:"인천국제공항",pron:"",area:"인천",ll:[37.4602,126.4407],q:"인천국제공항 제2여객터미널",noWx:1,off:{t:"인천공항 공식",u:"https://www.airport.kr/"},tip:"대한항공은 제2여객터미널(T2)을 이용합니다.",tipConf:"ok"},
+ hkg:{ko:"홍콩국제공항",local:"香港國際機場",pron:"횡꽁 꿕짜이 께이청",mean:"홍콩 국제공항",area:"첵랍콕",ll:[22.3080,113.9185],q:"香港國際機場 一號客運大樓 Hong Kong International Airport Terminal 1",tip:"제1터미널(T1)을 이용합니다.",tipConf:"ok",off:{t:"홍콩공항 공식",u:"https://www.hongkongairport.com/"},access:"공항철도(AEL)로 홍콩역까지 약 24분(첨부 기재)"},
  hotel:{ko:"iclub 포트리스 힐 호텔",local:"iclub炮台山酒店",pron:"아이클럽 파우토이산 자우딤",mean:"iclub 포트리스 힐 호텔(炮台山=포트리스 힐)",area:"포트리스 힐(홍콩섬 동부)",ll:[22.2889,114.1932],q:"iclub Fortress Hill Hotel, 18 Merlin Street, Hong Kong",off:{t:"공식 안내 검색",u:"https://www.google.com/search?q=iclub+Fortress+Hill+Hotel+official"},access:"MTR 아일랜드선 포트리스 힐역 인근(정확한 출구·도보시간 확인 필요)"},
  hhk:{ko:"호흥키 (코즈웨이베이)",local:"何洪記",pron:"호훙께이",mean:"식당 상호(뜻 없음, 사람 이름식 상호)",area:"코즈웨이베이",ll:[22.2780,114.1832],q:"何洪記 Ho Hung Kee Causeway Bay Hong Kong"},
  tstp:{ko:"침사추이 프롬나드",local:"尖沙咀海濱花園",pron:"쩜사쪼이 호이빤 파윤",mean:"침사추이 해변 정원(산책로)",area:"침사추이",ll:[22.2937,114.1730],q:"尖沙咀海濱花園 Tsim Sha Tsui Promenade Hong Kong",hl:1,why:"빅토리아 하버 건너 홍콩섬 빌딩 야경을 보는 대표 장소입니다. 크리스마스이브 야경 코스의 중심입니다.",todo:["하버 건너편 홍콩섬 스카이라인 촬영","야경이 좋은 난간 자리는 일찍 확보"],stay:60,cost:"무료(입장료 없음)",access:"MTR 침사추이역 또는 동쪽 출구 방향 도보(정확한 출구 확인 필요)",off:{t:"홍콩관광청",u:"https://www.discoverhongkong.com/"},tip:"'심포니 오브 라이츠' 공연 여부·시간은 당일 공식 안내를 확인하세요.",tipConf:"check"},
@@ -147,9 +147,9 @@ days: [
   alts:["야경 인파가 너무 많으면 침사추이 대신 센트럴 하버프론트(홍콩섬 쪽)로 대체하세요.","비가 오면 프롬나드는 20~30분만 보고 호텔로 일찍 복귀하세요.","입국이 지연되면 저녁을 숙소 인근 식당 한 곳으로 줄이세요."],
   extras:[{place:"침사추이 간식(청흥키·마미 팬케이크)",win:"21:00~22:00",add:"추가 이동 0분(같은 구역)",stay:"20분"}],
   events:[
-  {k:"rest",title:"인천공항 도착·수속",place:"icn",s:"10:35",e:"13:05",stz:"+09:00",etz:"+09:00",tzn:"한국시간",note:"출발 3시간 전 도착 가정(권장 시각은 항공사 안내 확인).",conf:"plan"},
-  {k:"flight",title:"KE2005 인천 → 홍콩",place:"icn",s:"13:35",e:"16:50",stz:"+09:00",etz:"+08:00",tzn:"출발 한국시간·도착 홍콩시간",note:"비행시간 약 4시간 15분(시차 1시간 반영). 도착 터미널·탑승구는 확인 필요.",conf:"ok"},
-  {k:"rest",title:"입국 심사·수하물",place:"hkg",s:"16:50",e:"17:50",note:"계획상 60분 가정. 수하물 대기에 따라 달라집니다.",conf:"plan"},
+  {k:"rest",title:"인천공항 T2 도착·수속",place:"icn",s:"10:35",e:"13:05",stz:"+09:00",etz:"+09:00",tzn:"한국시간",note:"출발 3시간 전 도착 가정(권장 시각은 항공사 안내 확인).",conf:"plan"},
+  {k:"flight",title:"KE2005 인천 → 홍콩",place:"icn",s:"13:35",e:"16:50",stz:"+09:00",etz:"+08:00",tzn:"출발 한국시간·도착 홍콩시간",note:"비행시간 약 4시간 15분(시차 1시간 반영). 인천 T2 출발, 홍콩 T1 도착. 탑승구는 확인 필요.",conf:"ok"},
+  {k:"rest",title:"홍콩공항 T1 입국 심사·수하물",place:"hkg",s:"16:50",e:"17:50",note:"계획상 60분 가정. 수하물 대기에 따라 달라집니다.",conf:"plan"},
   {k:"move",by:"공항철도(AEL) 홍콩역 약 24분 → 센트럴역에서 MTR 아일랜드선 포트리스 힐역 약 10분",min:55,src:"첨부 기재 + 환승·도보 추정"},
   {k:"must",title:"호텔 체크인",place:"hotel",s:"18:45",e:"19:15",why:"첫 숙소에 짐을 두고 체크인합니다.",todo:["i셀렉트룸 체크인 (14:00부터 가능)"],stay:30,cost:"예약 결제 완료분(₩916,301 / 4박)",conf:"ok"},
   {k:"move",by:"MTR 아일랜드선 포트리스 힐 → 코즈웨이베이 약 5분",min:10,src:"첨부(아일랜드선 ~10분) 기재"},
@@ -251,17 +251,17 @@ days: [
   {k:"rest",title:"호텔에서 짐 수령",place:"hotel",s:"20:30",e:"21:00",conf:"check"},
   {k:"move",by:"MTR 포트리스 힐 → 센트럴 → 홍콩역 AEL 탑승장 이동",min:30,src:"추정(첨부: 21:00 호텔 출발, 21:30경 AEL)"},
   {k:"move",by:"공항철도(AEL) 홍콩역 → 공항 약 24분",min:24,src:"첨부 기재"},
-  {k:"rest",title:"공항 도착·탑승 수속·출국 심사",place:"hkg",s:"22:00",e:"23:30",note:"체크인 마감·보안 시간은 항공사 안내를 확인하세요. 면세·식사는 이 시간에.",conf:"check"},
+  {k:"rest",title:"홍콩공항 T1 도착·탑승 수속·출국 심사",place:"hkg",s:"22:00",e:"23:30",note:"체크인 마감·보안 시간은 항공사 안내를 확인하세요. 면세·식사는 이 시간에.",conf:"check"},
   {k:"rest",title:"탑승구 대기",place:"hkg",s:"23:30",e:"+1 00:15",conf:"plan"}
 ]},
 { title:"귀국", area:"홍콩 → 인천", wxPlace:"hkg",
-  desc:"12/28 밤부터 이어지는 귀국일입니다. 00:15 KE2008로 출발해 04:35(한국시간)에 인천에 도착합니다. 귀가 교통편은 미정입니다.",
-  mode:"항공. 새벽 도착이므로 귀가 대중교통(공항철도 첫차 등)은 도착 전에 확인하세요.",
-  alts:["새벽 도착 후 대중교통이 이용 불가면 택시·공항 라운지 대기를 고려하세요(미정)."],
+  desc:"12/28 밤부터 이어지는 귀국일입니다. 00:15 KE2008로 출발해 04:35(한국시간)에 인천 T2에 도착합니다. 귀가는 자택까지 택시를 이용합니다.",
+  mode:"항공, 귀가 택시(인천 T2 → 자택).",
+  alts:["택시가 잡히지 않으면 인천공항 T2 택시 승강장 안내를 확인하거나 라운지·대합실에서 대기하세요."],
   extras:[],
   events:[
-  {k:"flight",title:"KE2008 홍콩 → 인천",place:"hkg",s:"00:15",e:"04:35",stz:"+08:00",etz:"+09:00",tzn:"출발 홍콩시간·도착 한국시간",note:"탑승구·터미널은 확인 필요.",conf:"ok"},
-  {k:"rest",title:"인천 도착·입국·귀가",place:"icn",s:"04:35",e:"06:30",stz:"+09:00",etz:"+09:00",tzn:"한국시간",note:"귀가 교통편은 미정입니다.",conf:"plan"}
+  {k:"flight",title:"KE2008 홍콩 → 인천",place:"hkg",s:"00:15",e:"04:35",stz:"+08:00",etz:"+09:00",tzn:"출발 홍콩시간·도착 한국시간",note:"홍콩 T1 출발, 인천 T2 도착. 탑승구는 확인 필요.",conf:"ok"},
+  {k:"rest",title:"인천 T2 도착·입국, 택시 귀가",place:"icn",s:"04:35",e:"06:30",stz:"+09:00",etz:"+09:00",tzn:"한국시간",note:"자택까지 택시를 이용합니다. 요금·소요 시간은 조회하지 않았습니다.",conf:"plan"}
 ]}
 ],
 
@@ -275,8 +275,8 @@ stays: [{
 
 /* ---------- 항공 ---------- */
 flights: [
-  {code:"KE2005",from:"인천국제공항",to:"홍콩국제공항",dep:"12/24(목) 13:35 (KST)",arr:"12/24(목) 16:50 (HKT)"},
-  {code:"KE2008",from:"홍콩국제공항",to:"인천국제공항",dep:"12/29(화) 00:15 (HKT)",arr:"12/29(화) 04:35 (KST)"}
+  {code:"KE2005",from:"인천국제공항 T2",to:"홍콩국제공항 T1",dep:"12/24(목) 13:35 (KST)",arr:"12/24(목) 16:50 (HKT)"},
+  {code:"KE2008",from:"홍콩국제공항 T1",to:"인천국제공항 T2",dep:"12/29(화) 00:15 (HKT)",arr:"12/29(화) 04:35 (KST)"}
 ],
 flightPrice: 279000,
 
