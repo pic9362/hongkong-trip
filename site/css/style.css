@@ -205,3 +205,5 @@ a.nowline{min-height:44px}
 .dishes .price{flex-basis:100%;font-size:var(--t-s)}
 .src-note{color:var(--mut);margin-left:8px}
 .menu{flex-basis:100%}.menu summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:var(--t-s);color:var(--blue)}
+.say{flex-basis:100%;margin:.4rem 0}
+.say .loc{font-size:var(--t-m)}
